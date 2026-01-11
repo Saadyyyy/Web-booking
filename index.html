@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking Tiket Hotel</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <h1>Booking Tiket Hotel</h1>
+    <p>Demo aplikasi web pencarian dan pemesanan hotel</p>
+  </div>
+</header>
+<main class="container">
+  <section class="search">
+    <div class="search-grid">
+      <div class="field">
+        <label for="q">Lokasi atau nama hotel</label>
+        <input id="q" type="text" placeholder="Contoh: Bandung, Bali, Oasis Hotel">
+      </div>
+      <div class="field">
+        <label for="checkin">Check-in</label>
+        <input id="checkin" type="date">
+      </div>
+      <div class="field">
+        <label for="checkout">Check-out</label>
+        <input id="checkout" type="date">
+      </div>
+      <div class="field">
+        <label for="guests">Tamu</label>
+        <input id="guests" type="number" min="1" value="2">
+      </div>
+      <div class="field">
+        <label for="price">Harga per malam</label>
+        <select id="price">
+          <option value="all">Semua</option>
+          <option value="lt300">&lt; 300k</option>
+          <option value="300-700">300k–700k</option>
+          <option value="gt700">&gt; 700k</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rating">Rating</label>
+        <select id="rating">
+          <option value="all">Semua</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="4.5">4.5+</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="searchBtn" class="btn primary">Cari Hotel</button>
+      </div>
+    </div>
+  </section>
+  <section class="results" id="results">
+    <div class="results-header">
+      <h2>Hasil Pencarian</h2>
+      <p id="resultsCount"></p>
+    </div>
+    <div id="hotelList" class="grid"></div>
+  </section>
+  <section class="panel" id="detail" hidden>
+    <div class="panel-header">
+      <h2 id="detailName"></h2>
+      <button id="detailClose" class="btn">Tutup</button>
+    </div>
+    <div class="panel-body">
+      <div class="detail-layout">
+        <img id="detailImage" alt="">
+        <div>
+          <p id="detailLocation"></p>
+          <p id="detailRating"></p>
+          <p id="detailPrice"></p>
+          <p id="detailAvailability"></p>
+          <div id="detailAmenities"></div>
+          <p id="detailDescription"></p>
+        </div>
+      </div>
+      <div class="panel-actions">
+        <button id="detailBook" class="btn primary">Book Now</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="booking" hidden>
+    <div class="panel-header">
+      <h2>Form Booking</h2>
+      <button id="bookingClose" class="btn">Batal</button>
+    </div>
+    <div class="panel-body">
+      <form id="bookingForm" class="form-grid">
+        <div class="field">
+          <label>Hotel</label>
+          <input id="bookingHotel" type="text" readonly>
+        </div>
+        <div class="field">
+          <label>Tipe Kamar</label>
+          <select id="roomType">
+            <option value="Standard">Standard</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Suite">Suite</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Malam</label>
+          <input id="nights" type="number" min="1" value="1">
+        </div>
+        <div class="field">
+          <label>Nama Lengkap</label>
+          <input id="fullName" type="text" required>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input id="email" type="email" required>
+        </div>
+        <div class="field">
+          <label>Telepon</label>
+          <input id="phone" type="tel" required>
+        </div>
+        <div class="summary">
+          <p id="bookingSummary"></p>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Lanjut Konfirmasi</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="panel" id="confirm" hidden>
+    <div class="panel-header">
+      <h2>Konfirmasi</h2>
+      <button id="confirmBack" class="btn">Kembali</button>
+    </div>
+    <div class="panel-body">
+      <div id="confirmDetails"></div>
+      <div class="actions">
+        <button id="confirmProceed" class="btn primary">Lanjut Pembayaran</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="payment" hidden>
+    <div class="panel-header">
+      <h2>Pembayaran</h2>
+      <button id="paymentBack" class="btn">Kembali</button>
+    </div>
+    <div class="panel-body">
+      <div class="field">
+        <label>Metode Pembayaran</label>
+        <select id="paymentMethod">
+          <option value="Transfer Bank">Transfer Bank</option>
+          <option value="Kartu Kredit">Kartu Kredit</option>
+          <option value="E-Wallet">E-Wallet</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="payNow" class="btn primary">Bayar Sekarang</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="success" hidden>
+    <div class="panel-header">
+      <h2>Berhasil</h2>
+    </div>
+    <div class="panel-body">
+      <p>Booking berhasil dibuat.</p>
+      <p id="successCode"></p>
+      <div class="actions">
+        <button id="successDone" class="btn">Kembali ke Pencarian</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 Demo Booking Hotel</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
